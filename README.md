@@ -2,6 +2,9 @@
 
 A realistic-stylized 3D strategy board game set in a traditional Indian village courtyard (**Bharatiya Gaav Chaupal**), built with **React, TypeScript, Three.js (React Three Fiber), Tailwind CSS, WebSockets, and PWA** support.
 
+- **Play on Web / PWA:** https://gotiyudh.vercel.app
+- **Play on itch.io:** https://kunalgupta.itch.io/goti-yudh
+
 ---
 
 ## Features

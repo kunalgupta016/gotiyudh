@@ -1,4 +1,4 @@
-import { BookOpen, Download, Play, Settings } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Play, Settings } from 'lucide-react';
 
 interface HomeScreenProps {
   onPlay: () => void;
@@ -57,6 +57,16 @@ export function HomeScreen({
               Settings
             </button>
           </div>
+
+          <a
+            href="https://kunalgupta.itch.io/goti-yudh"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#fa5c5c]/20 hover:bg-[#fa5c5c]/30 border border-[#fa5c5c]/40 backdrop-blur-md text-amber-100 font-semibold text-xs sm:text-sm shadow-lg transition active:scale-95"
+          >
+            <ExternalLink className="w-4 h-4 text-[#ff7b7b]" />
+            Also Play on itch.io
+          </a>
 
           {canInstallPWA && (
             <button
