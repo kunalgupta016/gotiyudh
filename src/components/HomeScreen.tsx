@@ -1,8 +1,9 @@
-import { BookOpen, Download, ExternalLink, Play, Settings } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Film, Play, Settings } from 'lucide-react';
 
 interface HomeScreenProps {
   onPlay: () => void;
   onHowToPlay: () => void;
+  onWatchTutorial: () => void;
   onSettings: () => void;
   canInstallPWA: boolean;
   onInstallPWA: () => void;
@@ -11,6 +12,7 @@ interface HomeScreenProps {
 export function HomeScreen({
   onPlay,
   onHowToPlay,
+  onWatchTutorial,
   onSettings,
   canInstallPWA,
   onInstallPWA,
@@ -57,6 +59,14 @@ export function HomeScreen({
               Settings
             </button>
           </div>
+
+          <button
+            onClick={onWatchTutorial}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 backdrop-blur-md text-amber-200 font-semibold text-xs sm:text-sm shadow-lg transition active:scale-95"
+          >
+            <Film className="w-4 h-4 text-amber-400" />
+            Watch 15s Video Tutorial
+          </button>
 
           <a
             href="https://kunalgupta.itch.io/goti-yudh"

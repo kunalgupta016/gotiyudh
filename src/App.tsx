@@ -9,6 +9,7 @@ import {
 import { HomeScreen } from './components/HomeScreen';
 import { HowToPlayModal } from './components/HowToPlayModal';
 import { SettingsModal } from './components/SettingsModal';
+import { TutorialOverlay } from './components/TutorialOverlay';
 import { VictoryModal } from './components/VictoryModal';
 import { chooseBotStep, type BotDifficulty } from './game/botAI';
 import {
@@ -41,6 +42,7 @@ export function App() {
   const [startingTurn, setStartingTurn] = useState<Team>('red');
   const [isPaused, setIsPaused] = useState(false);
   const [showRules, setShowRules] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [resetCameraTrigger, setResetCameraTrigger] = useState(0);
   const [feedbackText, setFeedbackText] = useState<string | null>(null);
@@ -338,6 +340,9 @@ export function App() {
     setFeedbackText(null);
     setScreen('game');
     setResetCameraTrigger((n) => n + 1);
+    if (!settings.hasSeenTutorial) {
+      setShowTutorial(true);
+    }
   };
 
   const handleRestart = () => {
@@ -399,6 +404,7 @@ export function App() {
             setScreen('mode');
           }}
           onHowToPlay={() => setShowRules(true)}
+          onWatchTutorial={() => setShowTutorial(true)}
           onSettings={() => setShowSettings(true)}
           canInstallPWA={installPrompt !== null}
           onInstallPWA={handleInstallPWA}
@@ -456,6 +462,7 @@ export function App() {
             }))
           }
           onOpenRules={() => setShowRules(true)}
+          onOpenTutorial={() => setShowTutorial(true)}
           onOpenSettings={() => setShowSettings(true)}
           onBackHome={handleBackHome}
           onEndMultiCaptureTurn={handleEndMultiCapture}
@@ -477,6 +484,16 @@ export function App() {
       )}
 
       {/* Modals */}
+      {showTutorial && (
+        <TutorialOverlay
+          onClose={(dontShowAgain) => {
+            setShowTutorial(false);
+            if (dontShowAgain && !settings.hasSeenTutorial) {
+              setSettings((prev) => ({ ...prev, hasSeenTutorial: true }));
+            }
+          }}
+        />
+      )}
       {showRules && <HowToPlayModal onClose={() => setShowRules(false)} />}
       {showSettings && (
         <SettingsModal

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Compass,
+  Film,
   Home,
   Pause,
   Play,
@@ -29,6 +30,7 @@ interface GameHUDProps {
   onResetCamera: () => void;
   onToggleSound: () => void;
   onOpenRules: () => void;
+  onOpenTutorial: () => void;
   onOpenSettings: () => void;
   onBackHome: () => void;
   onEndMultiCaptureTurn: () => void;
@@ -52,6 +54,7 @@ export function GameHUD({
   onResetCamera,
   onToggleSound,
   onOpenRules,
+  onOpenTutorial,
   onOpenSettings,
   onBackHome,
   onEndMultiCaptureTurn,
@@ -126,6 +129,17 @@ export function GameHUD({
         </div>
       </div>
 
+      {/* Turn 1 quick hint for new players */}
+      {gameState.turnCount === 1 && !feedbackText && !isMultiCapture && !gameState.winner && (
+        <div className="fixed top-16 sm:top-20 inset-x-0 z-20 flex justify-center pointer-events-none px-4">
+          <div className="px-3.5 py-1 rounded-full bg-black/65 border border-amber-500/30 text-amber-100/90 text-[11px] sm:text-xs font-medium backdrop-blur-md">
+            {gameState.selectedNodeId
+              ? 'Tap a green circle to move (or amber ring to capture)'
+              : 'Tap one of your glowing gotis to see valid moves'}
+          </div>
+        </div>
+      )}
+
       {/* Floating Feedback / Multi-Capture Banner */}
       {(feedbackText || isMultiCapture) && !gameState.winner && (
         <div className="fixed top-16 sm:top-20 inset-x-0 z-20 flex flex-col items-center gap-2 pointer-events-none px-4">
@@ -184,6 +198,15 @@ export function GameHUD({
             ) : (
               <VolumeX className="w-4 h-4 text-stone-400" />
             )}
+          </button>
+
+          <button
+            onClick={onOpenTutorial}
+            className="p-2.5 rounded-xl bg-amber-950/70 hover:bg-amber-900/80 text-amber-100 transition active:scale-95"
+            title="Video Tutorial"
+            aria-label="Video Tutorial"
+          >
+            <Film className="w-4 h-4 text-amber-400" />
           </button>
 
           <button

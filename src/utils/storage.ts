@@ -4,6 +4,7 @@ export interface UserSettings {
   graphicsQuality: 'auto' | 'high' | 'medium';
   redPlayerName: string;
   bluePlayerName: string;
+  hasSeenTutorial: boolean;
 }
 
 const STORAGE_KEY = 'gotiyudh_settings_v1';
@@ -14,6 +15,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   graphicsQuality: 'auto',
   redPlayerName: 'Arjun (Red)',
   bluePlayerName: 'Vikram (Blue)',
+  hasSeenTutorial: false,
 };
 
 export function loadSettings(): UserSettings {
