@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { soundEngine } from './audio/soundEngine';
 import { GameHUD } from './components/GameHUD';
 import {
@@ -502,6 +503,9 @@ export function App() {
           onClose={() => setShowSettings(false)}
         />
       )}
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </main>
   );
 }
